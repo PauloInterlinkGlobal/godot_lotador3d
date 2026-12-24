@@ -66,6 +66,15 @@ func _build_world() -> void:
 	add_child(sun)
 
 	_make_box(self, "Piso", Vector3(48, 0.3, 38), Vector3(0, -0.25, 0), Color("#b7a47a"))
+	var floor_body := StaticBody3D.new()
+	floor_body.name = "ColisaoPiso"
+	floor_body.position = Vector3(0, -0.25, 0)
+	var floor_shape := CollisionShape3D.new()
+	var floor_box := BoxShape3D.new()
+	floor_box.size = Vector3(48, 0.3, 38)
+	floor_shape.shape = floor_box
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
 	_make_box(self, "Estrada", Vector3(48, 0.08, 10), Vector3(0, -0.04, 0), Color("#343b42"))
 	for x in range(-22, 23, 5):
 		_make_box(self, "Marca_estrada", Vector3(2.0, 0.025, 0.12), Vector3(x, 0.015, 0), Color("#f4d35e"))

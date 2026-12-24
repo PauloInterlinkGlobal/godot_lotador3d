@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_manager_3d.gd" id="1_manager"]
+[ext_resource type="Script" path="res://scripts/world_3d.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/follow_camera_3d.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/player_3d.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/taxi_3d.tscn" id="5_taxi"]
+[ext_resource type="PackedScene" path="res://scenes/passenger_3d.tscn" id="6_passenger"]
+[ext_resource type="PackedScene" path="res://scenes/npc_3d.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://scenes/MobileControls/mobile_controls.tscn" id="8_mobile"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.18, 0.38, 0.72, 1)
+sky_horizon_color = Color(0.92, 0.83, 0.66, 1)
+sky_curve = 0.09
+sky_energy_multiplier = 1.0
+ground_bottom_color = Color(0.45, 0.34, 0.22, 1)
+ground_horizon_color = Color(0.92, 0.83, 0.66, 1)
+ground_curve = 0.06
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 0
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.92, 0.84, 0.68, 1)
+fog_density = 0.006
+
+[node name="Game3D" type="Node3D"]
+script = ExtResource("1_manager")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.907571, -0.610865, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="World3D" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2.8)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 15, 8.2)
+current = true
+fov = 55.0
+far = 250.0
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="taxi" parent="." instance=ExtResource("5_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="Passenger" parent="." instance=ExtResource("6_passenger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -3.0)
+boarding_target_path = NodePath("../taxi/BoardingZone")
+
+[node name="npc" parent="." instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -3.0)
+
+[node name="MobileControls" parent="." instance=ExtResource("8_mobile")]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Lutador Game"
-run/main_scene="uid://dedwroyjcolvy"
+run/main_scene="res://scenes/game_3d.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -236,6 +236,10 @@ pointing/emulate_touch_from_mouse=true
 
 2d_physics/layer_1="Player"
 2d_physics/layer_5="Paredes"
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Taxi"
+3d_physics/layer_4="Passenger"
 
 [physics]
 
@@ -247,3 +251,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2

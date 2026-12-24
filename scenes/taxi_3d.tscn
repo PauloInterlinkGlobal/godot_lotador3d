@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/taxi_3d.gd" id="1_taxi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(4.9, 1.8, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boarding"]
+size = Vector3(3.4, 2.0, 2.8)
+
+[node name="Taxi3D" type="CharacterBody3D" groups=["taxi"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_taxi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="BoardingZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.0, -1.7)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BoardingZone"]
+shape = SubResource("BoxShape3D_boarding")

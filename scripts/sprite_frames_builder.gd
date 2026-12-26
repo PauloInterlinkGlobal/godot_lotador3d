@@ -54,4 +54,3 @@ static func configure_billboard(sprite: AnimatedSprite3D, pixel_size: float) -> 
 	sprite.pixel_size = pixel_size
 	sprite.shaded = false
 	sprite.double_sided = true
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE

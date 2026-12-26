@@ -60,8 +60,6 @@ func _ready() -> void:
 
 	_label = Label3D.new()
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_label.no_depth_test = true
-	_label.render_priority = 11
 	_label.pixel_size = PIXEL_SIZE
 	_label.font_size = font_size
 	_label.modulate = Color.WHITE
@@ -85,7 +83,6 @@ func _make_quad(color: Color, priority: int) -> MeshInstance3D:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.no_depth_test = true
 	mat.albedo_color = color
 	mat.render_priority = priority
 	mi.material_override = mat
@@ -107,7 +104,7 @@ func _refresh_layout() -> void:
 	_pill_quad.size = Vector2(_pill_width, PILL_HEIGHT * float(maxi(font_size, 1)) / 48.0)
 	_pill.position = Vector3(0, label_height, 0)
 	if _label:
-		_label.position = Vector3(0, label_height, 0)
+		_label.position = Vector3(0, label_height, 0.09)
 	var bar_visible := show_bar
 	if _bar_bg:
 		_bar_bg.visible = bar_visible
@@ -121,8 +118,8 @@ func _refresh_bar() -> void:
 		return
 	var bar_y := label_height - PILL_HEIGHT * 0.5 - BAR_GAP - BAR_HEIGHT * 0.5
 	_bar_bg_quad.size = Vector2(_pill_width, BAR_HEIGHT)
-	_bar_bg.position = Vector3(0, bar_y, 0)
+	_bar_bg.position = Vector3(0, bar_y, 0.03)
 	var w := _pill_width * bar_value
 	_bar_fg_quad.size = Vector2(maxf(w, 0.001), BAR_HEIGHT)
 	# Barra ancorada à esquerda: o centro desloca-se metade do que falta.
-	_bar_fg.position = Vector3(-(_pill_width - w) * 0.5, bar_y, 0)
+	_bar_fg.position = Vector3(-(_pill_width - w) * 0.5, bar_y, 0.06)

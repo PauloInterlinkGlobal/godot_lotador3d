@@ -24,7 +24,7 @@ var _materials: Dictionary = {}
 
 
 func _ready() -> void:
-	_rng.seed = 20261224
+	_rng.set_seed(20261224)
 	_build_ground()
 	_build_road_markings()
 	_build_shelter()

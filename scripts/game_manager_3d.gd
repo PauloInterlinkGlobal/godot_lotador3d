@@ -92,13 +92,13 @@ func _spawn_next_taxi() -> void:
 	if round_over or not is_inside_tree():
 		return
 	_spawn_index += 1
-	var taxi := TAXI_SCENE.instantiate()
+	var taxi := TAXI_SCENE.instantiate() as Node3D
 	taxi.name = "taxi_round_%d" % _spawn_index
 	# Destino antes de entrar na árvore: o _ready do táxi já cria o rótulo certo.
 	taxi.set("destination", ["CACUACO", "CAMAMA", "MUTAMBA", "KILAMBA"][(_spawn_index) % 4])
 	add_child(taxi)
 	_connect_taxi(taxi)
-	var passenger := PASSENGER_SCENE.instantiate()
+	var passenger := PASSENGER_SCENE.instantiate() as Node3D
 	passenger.name = "Passenger_round_%d" % _spawn_index
 	passenger.set("boarding_target_path", NodePath("../%s/BoardingZone" % taxi.name))
 	# Mesma posição do spawn 2D (215, 221) convertida: (px-120)/40, (py-340)/40.

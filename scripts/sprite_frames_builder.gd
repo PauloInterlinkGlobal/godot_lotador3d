@@ -1,15 +1,15 @@
 extends RefCounted
 ## Monta um SpriteFrames a partir de uma spritesheet em grelha (frames lado a lado).
-## Velocity: permite reutilizar exatamente as mesmas spritesheets/animações do
+## Permite reutilizar exatamente as mesmas spritesheets/animações do
 ## jogo 2D (player_sheet.png, walk.png, character-spritesheet.png) no mundo 3D,
 ## agora através de AnimatedSprite3D com billboard — sem reexportar arte nenhuma.
 ##
 ## Uso:
 ##   var anims := [
 ##       {"name": "run_down", "speed": 10.0, "loop": true,
-##        "rects": rects_row (via preload)(0, 89, 116, 4, 178)},
+##        "rects": FramesBuilder.rects_row(0, 89, 116, 4, 178)},
 ##   ]
-##   sprite.sprite_frames = SpriteFramesBuilder.build(sheet_texture, anims)
+##   sprite.sprite_frames = FramesBuilder.build(sheet_texture, anims)
 
 ## Devolve os Rect2 de `count` frames seguidos numa linha da sheet,
 ## começando em (x_start, y), cada um com frame_w x frame_h pixels.
@@ -20,7 +20,7 @@ static func rects_row(y: float, frame_w: float, frame_h: float, count: int, x_st
 	for i in count:
 		var rect := Rect2(x_start + i * frame_w, y, frame_w, frame_h)
 		if frame_w > 4.0 and frame_h > 4.0:
-			rect = rect.grow_by(-1.0)
+			rect = rect.grow(-1.0)  # encolhe 1px de cada lado
 		rects.append(rect)
 	return rects
 
